@@ -1,0 +1,22 @@
+{
+  "name": "open-office-3d",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "demo:live": "vite --mode example",
+    "build": "vite build",
+    "preview": "vite preview",
+    "models": "cargo run --offline --locked && node verify.mjs",
+    "test:models": "cargo test --offline --locked",
+    "test": "node verify.mjs && node --test"
+  },
+  "dependencies": {
+    "three": "^0.184.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.1",
+    "ws": "^8.18.3"
+  }
+}

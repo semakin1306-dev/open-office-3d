@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Open Office 3D</title>
+    <link rel="stylesheet" href="./studio.css" />
+  </head>
+  <body>
+    <canvas aria-label="Трёхмерная модель офиса"></canvas>
+    <div id="labels"></div>
+    <div id="measure" hidden><span></span><span></span></div>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 32 32">
+          <path fill="#94ceff" d="M16 1 30 9 16 17 2 9Z" />
+          <path fill="#528aff" d="M2 11 15 18.5V32L2 24Z" />
+          <path fill="#2f52d9" d="m17 18.5 13-7.5v13l-13 8Z" /></svg
+        >3D-офис <span id="feed-status" role="status">Демо</span>
+      </div>
+      <div class="bar modes">
+        <button id="scene" data-icon="cube" aria-pressed="true">Обзор</button>
+        <button id="plan" data-icon="ruler" aria-pressed="false">Размеры</button>
+      </div>
+      <button class="bar" id="list" data-icon="list" aria-expanded="false">Комнаты <b></b></button>
+    </header>
+    <nav class="bar" aria-label="Комнаты" hidden></nav>
+    <div id="selection" class="bar" hidden>
+      <button data-icon="left" title="Предыдущая комната" id="prev"></button>
+      <div><strong></strong><span></span></div>
+      <button data-icon="right" title="Следующая комната" id="next"></button>
+      <button data-icon="exit" id="exit" title="Весь офис (Esc)"></button>
+    </div>
+    <button id="enlarge" class="bar" data-icon="screen" hidden>Дашборд</button>
+    <dialog id="report" aria-labelledby="report-title">
+      <form method="dialog"><button data-icon="exit" title="Закрыть дашборд"></button></form>
+      <h2 id="report-title"></h2>
+      <div id="screens"></div>
+    </dialog>
+    <footer>
+      <div id="hint">Выберите комнату для осмотра</div>
+      <div class="bar tools">
+        <button data-icon="out" title="Отдалить" id="out"></button>
+        <button id="zoom" title="Сбросить масштаб">100%</button>
+        <button data-icon="in" title="Приблизить" id="in"></button>
+        <i></i>
+        <button data-icon="rotate" title="Повернуть на 90°" id="rotate"></button>
+        <button data-icon="fit" title="Вернуть исходный ракурс" id="fit"></button>
+        <button data-icon="tag" title="Подписи" id="tag" aria-pressed="true"></button>
+      </div>
+      <div class="source">Rust <span>×</span> Sculta</div>
+    </footer>
+    <div id="loading" role="status">Загружаю модели…</div>
+    <script type="module" src="./studio.js"></script>
+  </body>
+</html>
